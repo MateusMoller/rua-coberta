@@ -1,0 +1,17 @@
+node_modules
+dist
+.next
+coverage
+package-lock.json
+supabase/migrations
+db
+supabase/config.jsonc
+supabase/seed.sql
+docs
+tasks
+prompts
+contracts
+exemplos
+*.md
+.next
+next-env.d.ts

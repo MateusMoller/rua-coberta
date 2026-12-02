@@ -1,0 +1,1 @@
+Arquivos originais do kit. A partir da Fase 2, o banco é versionado em `supabase/migrations/` (primeira migration = `schema.sql`) e o seed de teste em `supabase/seed.sql`. Mudanças no banco entram como nova migration, não editando estes arquivos.

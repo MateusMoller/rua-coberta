@@ -1,0 +1,32 @@
+# dependências e builds
+node_modules/
+dist/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# ambiente e segredos (nunca versionar)
+.env
+.env.*
+!.env.example
+
+# supabase local
+supabase/.branches/
+supabase/.temp/
+
+# sistema e editores
+.DS_Store
+Thumbs.db
+*.log
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+
+# Claude Code (configuração local da máquina)
+.claude/settings.local.json
+
+# dados locais do painel em desenvolvimento (cardápios salvos em arquivo)
+.dados/

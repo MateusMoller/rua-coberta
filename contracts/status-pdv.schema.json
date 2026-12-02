@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ruacoberta.example/contracts/status-pdv.schema.json",
+  "title": "status do PDV",
+  "description": "Enviado pelo PDV ao backend (POST /api/pdv/status, Authorization: Bearer <status_token>). Opcional.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["subpedido_id", "status"],
+  "properties": {
+    "subpedido_id": { "type": "string", "format": "uuid" },
+    "status": { "enum": ["aceito", "recusado", "pronto", "entregue"] },
+    "pdv_ref": { "type": "string", "description": "Id do pedido no PDV, se houver." },
+    "motivo": { "enum": ["item_indisponivel", "restaurante_fechado", "outro"] },
+    "itens_indisponiveis": { "type": "array", "items": { "type": "string", "format": "uuid" } },
+    "tempo_estimado_min": { "type": "integer", "minimum": 1 }
+  },
+  "allOf": [
+    { "if": { "properties": { "status": { "const": "recusado" } } }, "then": { "required": ["motivo"] } }
+  ]
+}

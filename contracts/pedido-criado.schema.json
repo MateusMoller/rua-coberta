@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ruacoberta.example/contracts/pedido-criado.schema.json",
+  "title": "pedido.criado",
+  "description": "Enviado ao PDV de um restaurante depois do pagamento confirmado. Contém só o subpedido daquele restaurante. Valores em reais, duas casas.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["evento", "subpedido_id", "pedido_numero", "restaurante", "mesa", "itens", "total", "pago_em", "pagamento"],
+  "properties": {
+    "evento": { "const": "pedido.criado" },
+    "subpedido_id": { "type": "string", "format": "uuid", "description": "Chave para o retorno de status." },
+    "pedido_numero": { "type": "integer", "description": "Número do pedido mostrado ao cliente e ao garçom." },
+    "restaurante": { "type": "string", "description": "slug do restaurante." },
+    "mesa": { "type": "integer", "minimum": 1 },
+    "cliente": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": { "nome": { "type": ["string", "null"] } }
+    },
+    "itens": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["item_id", "nome", "qtd", "preco_unitario", "opcoes"],
+        "properties": {
+          "item_id": { "type": "string", "format": "uuid" },
+          "nome": { "type": "string" },
+          "qtd": { "type": "integer", "minimum": 1 },
+          "preco_unitario": { "type": "number", "description": "Já inclui as opções." },
+          "opcoes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["grupo", "nome", "preco_extra"],
+              "properties": {
+                "grupo": { "type": "string" },
+                "nome": { "type": "string" },
+                "preco_extra": { "type": "number" }
+              }
+            }
+          },
+          "obs": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "total": { "type": "number" },
+    "pago_em": { "type": "string", "format": "date-time" },
+    "pagamento": { "enum": ["pix", "cartao"] }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "name": "rua-coberta",
+  "private": true,
+  "description": "Rua Coberta · MVP de pedidos por IA no WhatsApp",
+  "workspaces": [
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n api,painel -c blue,yellow \"npm:dev:api\" \"npm:dev:painel\"",
+    "dev:api": "npm run dev -w apps/api",
+    "dev:painel": "npm run dev -w apps/painel",
+    "build": "npm run build --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "npm run typecheck && npm run lint && npm run test",
+    "db:start": "supabase start",
+    "db:stop": "supabase stop",
+    "db:reset": "supabase db reset",
+    "db:push": "supabase db push"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.5",
+    "prettier": "^3.10.1",
+    "supabase": "^3.5.0"
+  }
+}

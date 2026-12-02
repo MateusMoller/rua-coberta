@@ -1,0 +1,125 @@
+[
+  {
+    "name": "buscar_cardapio",
+    "description": "Busca itens disponíveis agora (ativos, não pausados, de restaurantes abertos). Use para sugerir e para achar o item_id antes de adicionar ao carrinho. Devolve itens com restaurante, preço em reais, tags e grupos de opção.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["segmento", "tags", "texto", "preco_max"],
+      "properties": {
+        "segmento": { "type": ["string", "null"], "description": "Segmento do restaurante, ex.: pizza, sushi, burger. null para todos." },
+        "tags": { "type": "array", "items": { "type": "string" }, "description": "Filtra itens que tenham todas estas tags, ex.: vegetariano, serve-2. Lista vazia para não filtrar." },
+        "texto": { "type": ["string", "null"], "description": "Busca livre no nome e na descrição, ex.: calabresa." },
+        "preco_max": { "type": ["number", "null"], "description": "Preço máximo em reais." }
+      }
+    }
+  },
+  {
+    "name": "promos_do_dia",
+    "description": "Lista as promos válidas hoje dos restaurantes abertos.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["restaurante"],
+      "properties": {
+        "restaurante": { "type": ["string", "null"], "description": "slug do restaurante, ou null para todos." }
+      }
+    }
+  },
+  {
+    "name": "definir_mesa",
+    "description": "Grava o número da mesa da conversa. Obrigatório antes de gerar pagamento.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["numero"],
+      "properties": {
+        "numero": { "type": "integer", "description": "Número da mesa." }
+      }
+    }
+  },
+  {
+    "name": "adicionar_item",
+    "description": "Adiciona um item ao carrinho. O preço é calculado pelo sistema. Devolve erro se o item não estiver disponível ou se faltar opção obrigatória.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["item_id", "qtd", "opcao_ids", "obs"],
+      "properties": {
+        "item_id": { "type": "string", "description": "item_id devolvido por buscar_cardapio ou promos_do_dia." },
+        "qtd": { "type": "integer", "description": "Quantidade, 1 ou mais." },
+        "opcao_ids": { "type": "array", "items": { "type": "string" }, "description": "Ids das opções escolhidas (ex.: tamanho, borda). Lista vazia se não houver." },
+        "obs": { "type": ["string", "null"], "description": "Observação para a cozinha, ex.: sem cebola." }
+      }
+    }
+  },
+  {
+    "name": "remover_item",
+    "description": "Remove uma linha do carrinho.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["linha_id"],
+      "properties": {
+        "linha_id": { "type": "string", "description": "linha_id devolvido por ver_carrinho." }
+      }
+    }
+  },
+  {
+    "name": "ver_carrinho",
+    "description": "Mostra o carrinho separado por restaurante, com subtotais e total. Chame antes de pedir a confirmação final.",
+    "strict": true,
+    "input_schema": { "type": "object", "additionalProperties": false, "required": [], "properties": {} }
+  },
+  {
+    "name": "gerar_pagamento",
+    "description": "Cria um pagamento único para o carrinho, dividido entre os restaurantes. Só chame depois de o cliente confirmar o resumo de ver_carrinho. Exige mesa definida. Devolve o Pix copia e cola ou o link do cartão, que o sistema envia ao cliente.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["metodo"],
+      "properties": {
+        "metodo": { "type": "string", "enum": ["pix", "cartao"] }
+      }
+    }
+  },
+  {
+    "name": "status_pedido",
+    "description": "Mostra a situação do último pedido do cliente e de cada restaurante dele.",
+    "strict": true,
+    "input_schema": { "type": "object", "additionalProperties": false, "required": [], "properties": {} }
+  },
+  {
+    "name": "salvar_preferencia",
+    "description": "Grava uma restrição ou um gosto que o cliente disse na conversa, para as próximas visitas.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tipo", "valor"],
+      "properties": {
+        "tipo": { "type": "string", "enum": ["restricao", "gosto"] },
+        "valor": { "type": "string", "description": "Ex.: não come camarão; vegetariano; gosta de pizza com borda." }
+      }
+    }
+  },
+  {
+    "name": "transferir_humano",
+    "description": "Passa a conversa para alguém da equipe da praça. A IA para de responder até a equipe devolver a conversa.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["motivo"],
+      "properties": {
+        "motivo": { "type": "string", "description": "Resumo em uma frase do motivo." }
+      }
+    }
+  }
+]

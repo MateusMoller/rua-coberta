@@ -1,0 +1,24 @@
+{
+  "evento": "pedido.criado",
+  "subpedido_id": "6f1c2a9e-3b7d-4c55-9a10-2f8e7b6d1c42",
+  "pedido_numero": 1042,
+  "restaurante": "pizzaria",
+  "mesa": 12,
+  "cliente": { "nome": "Rafael" },
+  "itens": [
+    {
+      "item_id": "b1000000-0000-0000-0000-000000000001",
+      "nome": "Pizza marguerita",
+      "qtd": 1,
+      "preco_unitario": 52.00,
+      "opcoes": [
+        { "grupo": "Tamanho", "nome": "Média", "preco_extra": 0 },
+        { "grupo": "Borda", "nome": "Sem borda", "preco_extra": 0 }
+      ],
+      "obs": "pouco orégano"
+    }
+  ],
+  "total": 52.00,
+  "pago_em": "2026-12-05T23:14:03Z",
+  "pagamento": "pix"
+}

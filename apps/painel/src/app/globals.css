@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+/*
+  Rua Coberta · identidade do painel
+  Referência: placa de rua esmaltada (azul e branco) e a sinalização amarela do piso da praça.
+*/
+:root {
+  --placa: #1d3f8f; /* azul esmalte da placa de rua */
+  --placa-escura: #142d68;
+  --esmalte: #f7f8f5; /* branco da placa, levemente frio */
+  --asfalto: #23272e; /* texto */
+  --concreto: #d9dcd6; /* bordas e divisórias */
+  --calcada: #eceee9; /* fundo das áreas de trabalho */
+  --sinal: #f2b705; /* amarelo de sinalização: foco e atenção */
+  --alerta: #b42318;
+  --ok: #1f7a4d;
+  --apagado: #5d636b; /* texto secundário, contraste AA sobre esmalte */
+
+  /* fundos claros das etapas do pedido: novo (azul), em preparo (amarelo), pronto (verde) */
+  --placa-claro: #e4eaf6;
+  --sinal-claro: #fdf2cc;
+  --sinal-escuro: #8a6400; /* texto amarelo legível sobre fundo claro */
+  --ok-claro: #dcefe4;
+}
+
+@theme inline {
+  --color-placa: var(--placa);
+  --color-placa-escura: var(--placa-escura);
+  --color-esmalte: var(--esmalte);
+  --color-asfalto: var(--asfalto);
+  --color-concreto: var(--concreto);
+  --color-calcada: var(--calcada);
+  --color-sinal: var(--sinal);
+  --color-alerta: var(--alerta);
+  --color-ok: var(--ok);
+  --color-apagado: var(--apagado);
+  --color-placa-claro: var(--placa-claro);
+  --color-sinal-claro: var(--sinal-claro);
+  --color-sinal-escuro: var(--sinal-escuro);
+  --color-ok-claro: var(--ok-claro);
+  --font-sans: var(--font-barlow);
+  --font-placa: var(--font-barlow-condensed);
+}
+
+body {
+  background: var(--esmalte);
+  color: var(--asfalto);
+  font-family: var(--font-barlow), system-ui, sans-serif;
+}
+
+/* Foco visível em amarelo de sinalização, sempre */
+:where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 3px solid var(--sinal);
+  outline-offset: 2px;
+}
+
+/* Cartão que acabou de mudar de etapa: um destaque curto na coluna de destino */
+@keyframes chegou-na-etapa {
+  0% {
+    transform: translateY(-6px);
+    box-shadow: 0 0 0 4px var(--cor-etapa);
+  }
+  100% {
+    transform: none;
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+.chegou-na-etapa {
+  animation: chegou-na-etapa 900ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
